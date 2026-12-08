@@ -6,4 +6,12 @@ if test ! $(which brew)
 fi
 
 brew install mas
-mas install 937984704   # Amphetamine
+
+# Amphetamine is Mac App Store-only, so it needs `mas` plus an App Store
+# session with the app already in your library. If that isn't ready, warn
+# and skip instead of aborting the rest of the dotfiles install.
+if ! mas install 937984704; then   # Amphetamine
+    echo "  Skipping Amphetamine: sign in to the App Store and 'Get' it once, then re-run this topic."
+fi
+
+exit 0
